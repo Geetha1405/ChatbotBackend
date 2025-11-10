@@ -5,6 +5,7 @@ var { GoogleGenerativeAI } = require("@google/generative-ai");
 var pg = require("pg");
 var bcrypt = require("bcrypt");
 var jwt = require("jsonwebtoken");
+const CONFIG = require("./config");
 
 const { Pool } = pg;
 dotenv.config();
@@ -14,13 +15,7 @@ app.use(express.json());
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-const pool = new Pool({
-  user: "postgres",
-  host: "localhost",
-  port: 5432,
-  database: "chatbotdb",
-  password: "rabbit123",
-});
+const pool = new Pool(CONFIG.db);
 
 // const pool = new Pool({
 //   connectionString:
@@ -53,6 +48,14 @@ async function verifyPassword(loginPassword, storedHash) {
 }
 app.get("/", (req, res) => {
   res.send("Hello World!");
+});
+app.get("/loginusers", (req, res) => {
+  pool.query("SELECT * FROM public.users", (error, results) => {
+    if (error) {
+      throw error;
+    }
+    res.status(200).json(results.rows);
+  });
 });
 
 app.post("/signup", async (req, res) => {
