@@ -15,13 +15,13 @@ app.use(express.json());
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-const pool = new Pool(CONFIG.db);
+// const pool = new Pool(CONFIG.db);
 
-// const pool = new Pool({
-//   connectionString:
-//     "postgresql://geetha_postgresql_db_user:ZdMOyIJWpbiVkGdHprXE7TEODZv4Apbh@dpg-d48nm3be5dus73caa4t0-a.oregon-postgres.render.com/geetha_postgresql_db",
-//   ssl: { rejectUnauthorized: false },
-// });
+const pool = new Pool({
+  connectionString:
+    "postgresql://geetha_postgresql_db_user:ZdMOyIJWpbiVkGdHprXE7TEODZv4Apbh@dpg-d48nm3be5dus73caa4t0-a.oregon-postgres.render.com/geetha_postgresql_db",
+  ssl: { rejectUnauthorized: false },
+});
 
 const JWT_Token = "serect_key";
 const saltRounds = 10;
